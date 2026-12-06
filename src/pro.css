@@ -1,0 +1,79 @@
+/* CSS3: animations w effects */
+html { scroll-behavior: smooth; }
+
+.reveal { opacity: 0; transform: translateY(40px); transition: opacity .7s ease, transform .7s ease; }
+.reveal.visible { opacity: 1; transform: none; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: none; }
+}
+.hero-content { animation: fadeUp .9s ease both; }
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.04); }
+}
+.hero-circle { animation: pulse 4s ease-in-out infinite; }
+
+.btn-primary, .btn-secondary, .admin-trigger, .content-card {
+  transition: transform .25s, box-shadow .25s;
+}
+.btn-primary:hover, .btn-secondary:hover, .admin-trigger:hover, .content-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 28px rgba(230, 57, 70, .3);
+}
+
+.to-top {
+  position: fixed; right: 24px; bottom: 24px; z-index: 100;
+  width: 46px; height: 46px; border-radius: 50%; border: none;
+  background: #e63946; color: #fff; font-size: 20px; cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .hero-content, .hero-circle { animation: none; }
+}
+
+/* Tswira f blast R */
+.hero-photo {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+/* Background b tswira */
+.app .hero {
+  background:
+    linear-gradient(rgba(10, 10, 10, .75), rgba(10, 10, 10, .75)),
+    url('/images/background.jpg') center / cover no-repeat;
+}
+/* Logo + smiya */
+.brand {
+  display: inline-flex;
+  align-items: center;
+  font-size: 26px;
+  letter-spacing: 1px;
+  text-decoration: none;
+}
+
+.brand::before {
+  content: 'R';
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-right: 12px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #ff4d5a, #8f0f1c);
+  color: #fff;
+  font-weight: 800;
+  box-shadow: 0 6px 20px rgba(230, 57, 70, .45);
+  transition: transform .3s;
+}
+
+.brand:hover::before {
+  transform: rotate(-8deg) scale(1.1);
+}

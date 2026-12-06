@@ -1,0 +1,473 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@400;500;600;700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+:root {
+  font-family: 'Rajdhani', sans-serif;
+  color: #fff;
+  background: #080808;
+  font-synthesis: none;
+}
+
+body {
+  min-width: 320px;
+  background: #080808;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+.app {
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+  background: #080808;
+}
+
+.ambient {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  opacity: .42;
+  filter: blur(90px);
+  transition: background 1s ease;
+  pointer-events: none;
+}
+
+.sidebar {
+  width: 245px;
+  height: 100vh;
+  position: fixed;
+  z-index: 10;
+  top: 0;
+  left: 0;
+  padding: 42px 25px;
+  background: rgba(7, 7, 7, .91);
+  border-right: 1px solid #ffffff12;
+  backdrop-filter: blur(20px);
+  display: flex;
+  flex-direction: column;
+}
+
+.logo {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 35px;
+  font-weight: 900;
+  letter-spacing: -3px;
+  margin-bottom: 75px;
+}
+
+.logo span, h1 span, h2 span {
+  color: #ef2638;
+}
+
+.side-label, .eyebrow {
+  color: #ef2638;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 10px;
+  letter-spacing: 3px;
+}
+
+.sidebar nav {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin-top: 20px;
+}
+
+.nav-link {
+  background: transparent;
+  border: 0;
+  color: #858585;
+  padding: 14px 10px;
+  text-align: left;
+  font-size: 14px;
+  letter-spacing: 1px;
+  transition: .3s;
+  border-left: 2px solid transparent;
+}
+
+.nav-link span {
+  color: #555;
+  margin-right: 13px;
+  font-size: 10px;
+}
+
+.nav-link:hover, .nav-link.active {
+  color: white;
+  background: linear-gradient(90deg, #ef263822, transparent);
+  border-left-color: #ef2638;
+}
+
+.nav-link.active span {
+  color: #ef2638;
+}
+
+.sidebar-bottom {
+  margin-top: auto;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 10px;
+  letter-spacing: 1px;
+  color: #aaa;
+}
+
+.online-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  background: #ef2638;
+  border-radius: 50%;
+  margin-right: 8px;
+  box-shadow: 0 0 12px #ef2638;
+}
+
+.sidebar-bottom p {
+  color: #555;
+  font-size: 8px;
+  margin-top: 13px;
+}
+
+.main {
+  position: relative;
+  z-index: 1;
+  margin-left: 245px;
+  padding: 0 6%;
+}
+
+.topbar {
+  height: 80px;
+  border-bottom: 1px solid #ffffff12;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #777;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+.top-status {
+  color: #ef2638;
+}
+
+.section {
+  min-height: 100vh;
+  position: relative;
+  padding: 110px 0;
+  border-bottom: 1px solid #ffffff12;
+  scroll-margin-top: 0;
+}
+
+.hero {
+  display: flex;
+  align-items: center;
+  min-height: calc(100vh - 80px);
+  padding-top: 70px;
+  padding-bottom: 70px;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+}
+
+.hero h1 {
+  font-family: 'Orbitron', sans-serif;
+  font-size: clamp(65px, 10vw, 130px);
+  line-height: .98;
+  letter-spacing: -7px;
+  margin: 25px 0;
+  font-weight: 900;
+}
+
+.hero-description {
+  color: #aaa;
+  font-size: 21px;
+  line-height: 1.5;
+  margin-bottom: 35px;
+}
+
+.primary-btn {
+  padding: 16px 23px;
+  color: white;
+  background: #ef2638;
+  border: 1px solid #ef2638;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 10px;
+  letter-spacing: 2px;
+  transition: .3s;
+}
+
+.primary-btn span {
+  margin-left: 22px;
+}
+
+.primary-btn:hover {
+  background: transparent;
+  box-shadow: 0 0 30px #ef263855;
+}
+
+.hero-mark {
+  position: absolute;
+  right: 5%;
+  top: 50%;
+  transform: translateY(-50%);
+  font-family: 'Orbitron', sans-serif;
+  font-size: clamp(220px, 35vw, 480px);
+  font-weight: 900;
+  color: #ffffff05;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.hero-footer {
+  position: absolute;
+  bottom: 35px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  color: #666;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+.content-section h2 {
+  font-family: 'Orbitron', sans-serif;
+  font-size: clamp(36px, 6vw, 65px);
+  margin: 22px 0 15px;
+  letter-spacing: -2px;
+}
+
+.section-intro {
+  color: #999;
+  font-size: 19px;
+  margin-bottom: 50px;
+}
+
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-top: 45px;
+}
+
+.feature-card {
+  min-height: 270px;
+  padding: 25px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  border: 1px solid #ffffff20;
+  background: linear-gradient(145deg, #252525, #111 65%, #21090d);
+  position: relative;
+  overflow: hidden;
+  transition: .4s;
+}
+
+.feature-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, #000 0%, transparent 80%);
+  opacity: .7;
+}
+
+.feature-card > * {
+  position: relative;
+}
+
+.feature-card:hover {
+  transform: translateY(-8px);
+  border-color: #ef2638;
+  box-shadow: 0 15px 45px #ef263822;
+}
+
+.feature-card > span {
+  color: #ef2638;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 9px;
+  letter-spacing: 2px;
+  margin-bottom: 15px;
+}
+
+.feature-card h3 {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 25px;
+}
+
+.feature-card p {
+  color: #888;
+  font-size: 11px;
+  letter-spacing: 2px;
+  margin-top: 8px;
+}
+
+.small-note {
+  color: #555;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 9px;
+  letter-spacing: 2px;
+  margin-top: 35px;
+}
+
+.empty-panel, .about-panel {
+  border: 1px solid #ffffff20;
+  background: linear-gradient(120deg, #171717, #0b0b0b);
+  padding: 55px;
+  margin-top: 40px;
+  min-height: 220px;
+}
+
+.empty-panel > span {
+  color: #ef2638;
+  font-size: 35px;
+}
+
+.empty-panel h3, .about-panel h3 {
+  font-family: 'Orbitron', sans-serif;
+  margin: 20px 0 12px;
+  font-size: 18px;
+}
+
+.empty-panel p, .about-panel p {
+  color: #999;
+  font-size: 18px;
+  max-width: 550px;
+  line-height: 1.6;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 30px;
+}
+
+.tags span {
+  padding: 9px 14px;
+  color: #ef2638;
+  border: 1px solid #ef263855;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 9px;
+  letter-spacing: 1px;
+}
+
+.social-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+}
+
+.social-card {
+  padding: 25px;
+  border: 1px solid #ffffff20;
+  background: #141414;
+  font-family: 'Orbitron', sans-serif;
+  letter-spacing: 2px;
+  transition: .3s;
+  display: flex;
+  justify-content: space-between;
+}
+
+.social-card span {
+  color: #ef2638;
+}
+
+.social-card:hover {
+  border-color: #ef2638;
+  transform: translateX(5px);
+  background: #1d1012;
+}
+
+.footer {
+  padding: 35px 0;
+  text-align: center;
+  color: #555;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+@media (max-width: 900px) {
+  .sidebar {
+    width: 190px;
+    padding: 30px 15px;
+  }
+  .main {
+    margin-left: 190px;
+    padding: 0 4%;
+  }
+  .feature-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .sidebar {
+    position: relative;
+    width: 100%;
+    height: auto;
+    padding: 18px;
+    border-right: 0;
+    border-bottom: 1px solid #ffffff20;
+  }
+  .logo {
+    margin-bottom: 18px;
+  }
+  .side-label, .sidebar-bottom {
+    display: none;
+  }
+  .sidebar nav {
+    flex-direction: row;
+    flex-wrap: wrap;
+    margin-top: 0;
+    gap: 5px;
+  }
+  .nav-link {
+    padding: 9px;
+    font-size: 10px;
+  }
+  .nav-link span {
+    display: none;
+  }
+  .main {
+    margin-left: 0;
+    padding: 0 6%;
+  }
+  .topbar {
+    height: 55px;
+    font-size: 7px;
+  }
+  .section {
+    padding: 75px 0;
+    min-height: 80vh;
+  }
+  .hero {
+    min-height: 75vh;
+  }
+  .hero h1 {
+    letter-spacing: -4px;
+  }
+  .hero-description {
+    font-size: 17px;
+  }
+  .hero-mark {
+    font-size: 200px;
+    right: 0;
+  }
+  .empty-panel, .about-panel {
+    padding: 28px;
+  }
+  .social-grid {
+    grid-template-columns: 1fr;
+  }
+}
